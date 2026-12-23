@@ -1,0 +1,1531 @@
+﻿<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Аскар — личный сайт</title>
+
+<style>
+
+:root {
+
+    --paper: #eeeee8;
+
+    --ink: #191a1b;
+
+    --blue: #2348f8;
+
+    --pad: clamp(20px, 4.2vw, 72px);
+
+}
+
+* {
+
+    box-sizing: border-box;
+
+}
+
+html {
+
+    scroll-behavior: smooth;
+
+}
+
+body {
+
+    margin: 0;
+
+    background: var(--paper);
+
+    color: var(--ink);
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    overflow-x: hidden;
+
+}
+
+a {
+
+    color: inherit;
+
+    text-decoration: none;
+
+}
+
+::selection {
+
+    background: var(--blue);
+
+    color: white;
+
+}
+
+#progress {
+
+    position: fixed;
+
+    top: 0;
+
+    left: 0;
+
+    height: 4px;
+
+    background: var(--blue);
+
+    z-index: 100;
+
+}
+
+nav {
+
+    height: 80px;
+
+    padding: 0 var(--pad);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    border-bottom: 1px solid #191a1b30;
+
+}
+
+.logo {
+
+    font-family: Georgia, serif;
+
+    font-size: 35px;
+
+    font-style: italic;
+
+    font-weight: bold;
+
+}
+
+.menu {
+
+    display: flex;
+
+    gap: 35px;
+
+    font-size: 14px;
+
+}
+
+.menu a:hover {
+
+    color: var(--blue);
+
+}
+
+.hero {
+
+    min-height: calc(100vh - 80px);
+
+    padding: 40px var(--pad);
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+
+    position: relative;
+
+    overflow: hidden;
+
+}
+
+.hero-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+
+    z-index: 3;
+
+}
+
+h1 {
+
+    font-size: 19vw;
+
+    letter-spacing: -0.09em;
+
+    line-height: 0.8;
+
+    margin: auto 0;
+
+    position: relative;
+
+    animation: appear 1s ease;
+
+}
+
+.hero-art {
+
+    position: absolute;
+
+    right: 3%;
+
+    top: 5%;
+
+    width: 60%;
+
+    height: 85%;
+
+    z-index: 2;
+
+}
+
+canvas {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    cursor: grab;
+
+    touch-action: pan-y;
+
+}
+
+canvas:active {
+
+    cursor: grabbing;
+
+}
+
+.hero-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: end;
+
+    gap: 20px;
+
+    z-index: 3;
+
+}
+
+.hero-bottom h2 {
+
+    font-size: clamp(24px, 3.2vw, 49px);
+
+    font-weight: 500;
+
+    letter-spacing: -2px;
+
+    margin: 0;
+
+}
+
+.scroll-button {
+
+    border: 1px solid black;
+
+    padding: 20px;
+
+    border-radius: 50%;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+
+}
+
+.scroll-button:hover {
+
+    color: white;
+
+    background: black;
+
+}
+
+section {
+
+    padding: 90px var(--pad);
+
+}
+
+.section-title {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top: 1px solid currentColor;
+
+    padding-top: 15px;
+
+    font-size: 14px;
+
+}
+
+.about-content {
+
+    display: grid;
+
+    grid-template-columns: 1fr 3fr;
+
+    gap: 30px;
+
+    margin: 110px 0 50px;
+
+}
+
+.big-text {
+
+    font-size: clamp(42px, 6.6vw, 106px);
+
+    font-weight: 500;
+
+    letter-spacing: -0.065em;
+
+    line-height: 1;
+
+    margin: 0;
+
+}
+
+em {
+
+    font-family: Georgia, serif;
+
+    font-weight: normal;
+
+    color: var(--blue);
+
+}
+
+.description {
+
+    font-size: clamp(18px, 2vw, 25px);
+
+    line-height: 1.6;
+
+    max-width: 550px;
+
+    margin-top: 35px;
+
+}
+
+.facts {
+
+    display: flex;
+
+    gap: 60px;
+
+    margin-top: 50px;
+
+}
+
+.fact b {
+
+    font-size: clamp(40px, 5vw, 75px);
+
+    letter-spacing: -4px;
+
+    display: block;
+
+}
+
+.fact p {
+
+    font-size: 15px;
+
+}
+
+.study {
+
+    background: var(--blue);
+
+    color: white;
+
+    overflow: hidden;
+
+}
+
+.study-visual {
+
+    height: 42vw;
+
+    min-height: 240px;
+
+    display: grid;
+
+    place-items: center;
+
+    position: relative;
+
+}
+
+.study-visual::before,
+
+.study-visual::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 75%;
+
+    height: 75%;
+
+    border: 1px solid #ffffff60;
+
+    border-radius: 50%;
+
+    transform: rotate(-17deg);
+
+}
+
+.study-visual::after {
+
+    transform: rotate(17deg);
+
+}
+
+.group {
+
+    font-size: 23vw;
+
+    letter-spacing: -0.1em;
+
+    font-weight: bold;
+
+    position: relative;
+
+    z-index: 1;
+
+}
+
+.orb {
+
+    position: absolute;
+
+    right: 10%;
+
+    top: 10%;
+
+    width: 7vw;
+
+    aspect-ratio: 1;
+
+    border-radius: 50%;
+
+    background: radial-gradient(
+
+        circle at 30% 25%,
+
+        white,
+
+        #aab8f5 20%,
+
+        #3546aa 50%,
+
+        #15182b 85%
+
+    );
+
+    box-shadow: 15px 20px 35px #0e1e9d77;
+
+}
+
+.study-bottom {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+
+    border-top: 1px solid #ffffff60;
+
+    padding-top: 35px;
+
+}
+
+.web-header {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    align-items: end;
+
+    gap: 40px;
+
+    margin: 80px 0;
+
+}
+
+.tech {
+
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    border-top: 1px solid #191a1b30;
+
+    border-bottom: 1px solid #191a1b30;
+
+}
+
+.tech-item {
+
+    padding: 30px;
+
+    border-right: 1px solid #191a1b30;
+
+    transition: 0.4s;
+
+}
+
+.tech-item:last-child {
+
+    border-right: none;
+
+}
+
+.tech-item:hover {
+
+    background: var(--ink);
+
+    color: var(--paper);
+
+}
+
+.symbol {
+
+    font-size: clamp(45px, 7vw, 110px);
+
+    font-weight: bold;
+
+    letter-spacing: -5px;
+
+}
+
+.tech-item h3 {
+
+    font-size: 24px;
+
+    font-weight: normal;
+
+    margin-bottom: 10px;
+
+}
+
+footer {
+
+    background: var(--ink);
+
+    color: var(--paper);
+
+    padding: 40px var(--pad);
+
+}
+
+footer h2 {
+
+    font-size: 14vw;
+
+    font-weight: 500;
+
+    line-height: 0.9;
+
+    letter-spacing: -0.08em;
+
+    margin: 100px 0;
+
+}
+
+footer em {
+
+    color: #a8b7ff;
+
+}
+
+.footer-bottom {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    border-top: 1px solid #ffffff40;
+
+    padding-top: 20px;
+
+    font-size: 14px;
+
+}
+
+.reveal {
+
+    opacity: 0;
+
+    transform: translateY(40px);
+
+    transition: opacity 0.9s, transform 0.9s;
+
+}
+
+.reveal.visible {
+
+    opacity: 1;
+
+    transform: translateY(0);
+
+}
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(40px);
+
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    nav {
+
+        height: 65px;
+
+    }
+
+    .nav-info {
+
+        display: none;
+
+    }
+
+    .menu {
+
+        gap: 15px;
+
+        font-size: 13px;
+
+    }
+
+    .hero {
+
+        min-height: 650px;
+
+    }
+
+    h1 {
+
+        font-size: 20vw;
+
+    }
+
+    .hero-art {
+
+        width: 100%;
+
+        right: -5%;
+
+        top: 15%;
+
+        height: 65%;
+
+    }
+
+    .hero-bottom p {
+
+        display: none;
+
+    }
+
+    .about-content,
+
+    .study-bottom,
+
+    .web-header {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .about-content {
+
+        margin-top: 60px;
+
+    }
+
+    .facts {
+
+        gap: 25px;
+
+    }
+
+    .tech {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .tech-item {
+
+        border-right: 0;
+
+        border-bottom: 1px solid #191a1b30;
+
+    }
+
+    section {
+
+        padding: 60px var(--pad);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+<body id="top">
+
+<div id="progress"></div>
+
+<nav>
+
+    <a class="logo" href="#top">a.</a>
+
+    <div class="menu">
+
+        <a href="#about">Обо мне</a>
+
+        <a href="#study">Учёба</a>
+
+        <a href="#web">Этот сайт</a>
+
+    </div>
+
+    <span class="nav-info">Аскар / ПО-21</span>
+
+</nav>
+
+<header class="hero">
+
+    <div class="hero-top">
+
+        <span>Персональный сайт<br>Аскар, 17 лет</span>
+
+        <span>Студент<br>Программирование</span>
+
+    </div>
+
+    <h1>АСКАР.</h1>
+
+    <div class="hero-art">
+
+        <canvas id="sculpture"></canvas>
+
+    </div>
+
+    <div class="hero-bottom">
+
+        <h2>Привет.<br>Я учусь на программиста.</h2>
+
+        <p>Потяни 3D-объект, чтобы повернуть</p>
+
+        <a href="#about" class="scroll-button">Вниз</a>
+
+    </div>
+
+</header>
+
+<section id="about">
+
+    <div class="section-title">
+
+        <span>Обо мне</span>
+
+        <span>Аскар</span>
+
+    </div>
+
+    <div class="about-content reveal">
+
+        <span>Знакомство</span>
+
+        <div>
+
+            <h2 class="big-text">
+
+                Мне 17. Я студент и изучаю
+
+                <em>программирование.</em>
+
+            </h2>
+
+            <p class="description">
+
+                Меня зовут Аскар. Я учусь в группе ПО-21
+
+                на программиста. Сейчас я знакомлюсь
+
+                с миром разработки и изучаю, как
+
+                создаются сайты и программы.
+
+            </p>
+
+            <div class="facts">
+
+                <div class="fact">
+
+                    <b>17</b>
+
+                    <p>Возраст</p>
+
+                </div>
+
+                <div class="fact">
+
+                    <b>ПО-21</b>
+
+                    <p>Группа</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<section id="study" class="study">
+
+    <div class="section-title">
+
+        <span>Моя учёба</span>
+
+        <span>Программирование</span>
+
+    </div>
+
+    <div class="study-visual">
+
+        <div class="group">ПО—21</div>
+
+        <div class="orb"></div>
+
+    </div>
+
+    <div class="study-bottom reveal">
+
+        <h2 class="big-text">
+
+            От идеи<br>до кода.
+
+        </h2>
+
+        <p class="description">
+
+            Моё направление — разработка.
+
+            Хочу научиться создавать вещи,
+
+            которыми удобно и интересно пользоваться.
+
+        </p>
+
+    </div>
+
+</section>
+
+<section id="web">
+
+    <div class="section-title">
+
+        <span>Этот сайт</span>
+
+        <span>Веб-разработка</span>
+
+    </div>
+
+    <div class="web-header reveal">
+
+        <h2 class="big-text">
+
+            Всё начинается<br>с кода.
+
+        </h2>
+
+        <p class="description">
+
+            Этот сайт создан с помощью HTML,
+
+            CSS и JavaScript. Три технологии,
+
+            которые вместе позволяют создавать
+
+            современные интерактивные сайты.
+
+        </p>
+
+    </div>
+
+    <div class="tech reveal">
+
+        <div class="tech-item">
+
+            <div class="symbol">&lt;/&gt;</div>
+
+            <h3>HTML</h3>
+
+            <p>Структура страницы</p>
+
+        </div>
+
+        <div class="tech-item">
+
+            <div class="symbol">Aa.</div>
+
+            <h3>CSS</h3>
+
+            <p>Дизайн и анимация</p>
+
+        </div>
+
+        <div class="tech-item">
+
+            <div class="symbol">{ }</div>
+
+            <h3>JavaScript</h3>
+
+            <p>Интерактивность и 3D</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <div class="section-title">
+
+        <span>Спасибо, что заглянул</span>
+
+        <a href="#top">Наверх</a>
+
+    </div>
+
+    <h2 class="reveal">До <em>встречи.</em></h2>
+
+    <div class="footer-bottom">
+
+        <span>Аскар · ПО-21</span>
+
+        <span>Личный сайт</span>
+
+    </div>
+
+</footer>
+
+<script>
+
+// Индикатор прокрутки
+
+window.addEventListener("scroll", function () {
+
+    const height =
+
+        document.documentElement.scrollHeight -
+
+        window.innerHeight;
+
+    const progress =
+
+        window.scrollY / Math.max(1, height) * 100;
+
+    document.getElementById("progress").style.width =
+
+        progress + "%";
+
+});
+
+// Появление элементов при прокрутке
+
+const observer = new IntersectionObserver(entries => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add("visible");
+
+        }
+
+    });
+
+}, {
+
+    threshold: 0.1
+
+});
+
+document.querySelectorAll(".reveal").forEach(element => {
+
+    observer.observe(element);
+
+});
+
+// Интерактивная 3D-скульптура WebGL
+
+const canvas = document.getElementById("sculpture");
+
+const gl = canvas.getContext("webgl", {
+
+    alpha: true,
+
+    antialias: true
+
+});
+
+if (gl) {
+
+const vertexShaderSource = `
+
+    attribute vec3 position;
+
+    attribute vec3 normal;
+
+    uniform vec2 rotation;
+
+    uniform vec2 scale;
+
+    varying vec3 vNormal;
+
+    varying vec3 vPosition;
+
+    vec3 rotate(vec3 v) {
+
+        float a = rotation.x;
+
+        float b = rotation.y;
+
+        v = vec3(
+
+            v.x,
+
+            v.y * cos(a) - v.z * sin(a),
+
+            v.y * sin(a) + v.z * cos(a)
+
+        );
+
+        return vec3(
+
+            v.x * cos(b) + v.z * sin(b),
+
+            v.y,
+
+            -v.x * sin(b) + v.z * cos(b)
+
+        );
+
+    }
+
+    void main() {
+
+        vPosition = rotate(position);
+
+        vNormal = rotate(normal);
+
+        float depth = 1.0 + vPosition.z * 0.105;
+
+        gl_Position = vec4(
+
+            vPosition.x * scale.x * 0.54 / depth,
+
+            vPosition.y * scale.y * 0.54 / depth,
+
+            -vPosition.z * 0.25,
+
+            1.0
+
+        );
+
+    }
+
+`;
+
+const fragmentShaderSource = `
+
+    precision mediump float;
+
+    varying vec3 vNormal;
+
+    varying vec3 vPosition;
+
+    void main() {
+
+        vec3 n = normalize(vNormal);
+
+        vec3 v = normalize(
+
+            vec3(0.0, 0.0, 5.0) - vPosition
+
+        );
+
+        vec3 r = reflect(-v, n);
+
+        vec3 l = normalize(vec3(-0.6, 0.9, 1.0));
+
+        float diffuse =
+
+            max(dot(n, l), 0.0);
+
+        float rim = pow(
+
+            1.0 - max(dot(n, v), 0.0),
+
+            2.3
+
+        );
+
+        float spec = pow(
+
+            max(dot(n, normalize(l + v)), 0.0),
+
+            36.0
+
+        );
+
+        float band = pow(
+
+            max(0.0, 1.0 - abs(r.y - 0.4) * 2.1),
+
+            5.0
+
+        );
+
+        float strip = pow(
+
+            max(0.0, 1.0 - abs(r.x + 0.46) * 2.9),
+
+            8.0
+
+        );
+
+        vec3 deep = vec3(0.018, 0.035, 0.23);
+
+        vec3 blue = vec3(0.075, 0.20, 0.94);
+
+        vec3 color = mix(
+
+            deep, blue, 0.15 + 0.66 * diffuse
+
+        );
+
+        color += vec3(0.13, 0.25, 0.52) * rim;
+
+        color += vec3(0.29, 0.40, 0.73) * band;
+
+        color += vec3(0.55, 0.65, 0.95) * strip;
+
+        color += vec3(0.75, 0.82, 1.0) * spec;
+
+        gl_FragColor = vec4(
+
+            clamp(color, 0.0, 1.0), 1.0
+
+        );
+
+    }
+
+`;
+
+function createShader(type, source) {
+
+    const shader = gl.createShader(type);
+
+    gl.shaderSource(shader, source);
+
+    gl.compileShader(shader);
+
+    if (!gl.getShaderParameter(
+
+        shader, gl.COMPILE_STATUS
+
+    )) {
+
+        throw new Error(gl.getShaderInfoLog(shader));
+
+    }
+
+    return shader;
+
+}
+
+const program = gl.createProgram();
+
+gl.attachShader(
+
+    program,
+
+    createShader(gl.VERTEX_SHADER, vertexShaderSource)
+
+);
+
+gl.attachShader(
+
+    program,
+
+    createShader(gl.FRAGMENT_SHADER, fragmentShaderSource)
+
+);
+
+gl.linkProgram(program);
+
+gl.useProgram(program);
+
+// Математика для 3D-объекта
+
+const add = (a, b) => a.map((v, i) => v + b[i]);
+
+const sub = (a, b) => a.map((v, i) => v - b[i]);
+
+const multiply = (a, s) => a.map(v => v * s);
+
+const cross = (a, b) => [
+
+    a[1] * b[2] - a[2] * b[1],
+
+    a[2] * b[0] - a[0] * b[2],
+
+    a[0] * b[1] - a[1] * b[0]
+
+];
+
+const normalize = a =>
+
+    multiply(a, 1 / Math.hypot(...a));
+
+function center(t) {
+
+    const radius = 1.14 + 0.43 * Math.cos(3 * t);
+
+    return [
+
+        radius * Math.cos(2 * t),
+
+        radius * Math.sin(2 * t),
+
+        0.53 * Math.sin(3 * t)
+
+    ];
+
+}
+
+const vertices = [];
+
+const indices = [];
+
+const rings = 168;
+
+const segments = 40;
+
+for (let i = 0; i <= rings; i++) {
+
+    const t = i / rings * Math.PI * 2;
+
+    const c = center(t);
+
+    const tangent = normalize(
+
+        sub(center(t + 0.001), center(t - 0.001))
+
+    );
+
+    const B = normalize(cross(tangent, [0, 0, 1]));
+
+    const A = normalize(cross(B, tangent));
+
+    for (let j = 0; j <= segments; j++) {
+
+        const angle = j / segments * Math.PI * 2;
+
+        const normal = add(
+
+            multiply(A, Math.cos(angle)),
+
+            multiply(B, Math.sin(angle))
+
+        );
+
+        const point = add(
+
+            c,
+
+            multiply(normal, 0.31)
+
+        );
+
+        vertices.push(...point, ...normal);
+
+        if (i < rings && j < segments) {
+
+            const k = i * (segments + 1) + j;
+
+            indices.push(
+
+                k,
+
+                k + 1,
+
+                k + segments + 1,
+
+                k + 1,
+
+                k + segments + 2,
+
+                k + segments + 1
+
+            );
+
+        }
+
+    }
+
+}
+
+const vertexBuffer = gl.createBuffer();
+
+gl.bindBuffer(gl.ARRAY_BUFFER, vertexBuffer);
+
+gl.bufferData(
+
+    gl.ARRAY_BUFFER,
+
+    new Float32Array(vertices),
+
+    gl.STATIC_DRAW
+
+);
+
+const position = gl.getAttribLocation(
+
+    program, "position"
+
+);
+
+const normal = gl.getAttribLocation(
+
+    program, "normal"
+
+);
+
+gl.enableVertexAttribArray(position);
+
+gl.enableVertexAttribArray(normal);
+
+gl.vertexAttribPointer(
+
+    position, 3, gl.FLOAT, false, 24, 0
+
+);
+
+gl.vertexAttribPointer(
+
+    normal, 3, gl.FLOAT, false, 24, 12
+
+);
+
+const indexBuffer = gl.createBuffer();
+
+gl.bindBuffer(
+
+    gl.ELEMENT_ARRAY_BUFFER, indexBuffer
+
+);
+
+gl.bufferData(
+
+    gl.ELEMENT_ARRAY_BUFFER,
+
+    new Uint16Array(indices),
+
+    gl.STATIC_DRAW
+
+);
+
+gl.enable(gl.DEPTH_TEST);
+
+gl.clearColor(0, 0, 0, 0);
+
+const rotation = gl.getUniformLocation(
+
+    program, "rotation"
+
+);
+
+const scale = gl.getUniformLocation(
+
+    program, "scale"
+
+);
+
+let rotationX = 0.28;
+
+let rotationY = -0.47;
+
+let dragging = false;
+
+let lastX = 0;
+
+let lastY = 0;
+
+canvas.addEventListener("pointerdown", e => {
+
+    dragging = true;
+
+    lastX = e.clientX;
+
+    lastY = e.clientY;
+
+    canvas.setPointerCapture(e.pointerId);
+
+});
+
+canvas.addEventListener("pointermove", e => {
+
+    if (dragging) {
+
+        rotationY += (e.clientX - lastX) * 0.012;
+
+        rotationX += (e.clientY - lastY) * 0.012;
+
+        lastX = e.clientX;
+
+        lastY = e.clientY;
+
+    }
+
+});
+
+canvas.addEventListener("pointerup", () => {
+
+    dragging = false;
+
+});
+
+canvas.addEventListener("pointercancel", () => {
+
+    dragging = false;
+
+});
+
+function animate() {
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    const width = Math.round(canvas.clientWidth * dpr);
+
+    const height = Math.round(canvas.clientHeight * dpr);
+
+    if (canvas.width !== width || canvas.height !== height) {
+
+        canvas.width = width;
+
+        canvas.height = height;
+
+        gl.viewport(0, 0, width, height);
+
+    }
+
+    if (!dragging) {
+
+        rotationY += 0.003;
+
+    }
+
+    const aspect = width / height;
+
+    gl.clear(
+
+        gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT
+
+    );
+
+    gl.uniform2f(
+
+        rotation,
+
+        rotationX + window.scrollY * 0.0007,
+
+        rotationY
+
+    );
+
+    gl.uniform2f(
+
+        scale,
+
+        aspect > 1 ? 1 / aspect : 1,
+
+        aspect < 1 ? aspect : 1
+
+    );
+
+    gl.drawElements(
+
+        gl.TRIANGLES,
+
+        indices.length,
+
+        gl.UNSIGNED_SHORT,
+
+        0
+
+    );
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+}
+
+</script>
+
+</body>
+
+</html>S
